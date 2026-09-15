@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { Bell, AlertTriangle, CheckCircle, Info, X, Check } from "lucide-react";
-import { mockNotifications } from "../../mock/data";
-import type { Notification } from "../../types";
+import { Bell, AlertTriangle, CheckCircle, Info, Check } from "lucide-react";
 
 const N = "#0A2540";
 const B = "#1769E0";
@@ -11,125 +9,123 @@ const TXT = "#102A43";
 const TXT2 = "#52606D";
 const BORDER = "#D9E2EC";
 
-function NotifItem({ notif, onRead, onDismiss }: { notif: Notification; onRead: (id: string) => void; onDismiss: (id: string) => void }) {
+interface NotificationItem {
+  id: string;
+  type: "info" | "warning" | "danger" | "success";
+  title: string;
+  message: string;
+  timestamp: string;
+  read: boolean;
+  link?: string;
+}
+
+const INITIAL_NOTIFICATIONS: NotificationItem[] = [
+  {
+    id: "notif-1",
+    type: "info",
+    title: "Backend Connected",
+    message: "FastAPI and PostgreSQL database are online and active at 127.0.0.1:8000.",
+    timestamp: "Just now",
+    read: false,
+    link: "/app/dashboard",
+  },
+  {
+    id: "notif-2",
+    type: "success",
+    title: "End-to-End Pipeline Ready",
+    message: "Image OCR, statutory rule engine, and risk scoring are fully operational.",
+    timestamp: "5m ago",
+    read: false,
+    link: "/app/new-inspection",
+  },
+  {
+    id: "notif-3",
+    type: "info",
+    title: "Reports Export Enabled",
+    message: "Legal Metrology Inspection Reports can be printed or exported as JSON artifacts.",
+    timestamp: "1h ago",
+    read: true,
+    link: "/app/reports",
+  },
+];
+
+export default function Notifications() {
+  const [notifications, setNotifications] = useState<NotificationItem[]>(INITIAL_NOTIFICATIONS);
+
+  const markAllRead = () => {
+    setNotifications(prev => prev.map(n => ({ ...n, read: true })));
+  };
+
+  const markOneRead = (id: string) => {
+    setNotifications(prev => prev.map(n => n.id === id ? { ...n, read: true } : n));
+  };
+
   const typeConfig = {
     info: { icon: Info, color: B, bg: "#EBF2FF", border: "#C7DCFF" },
     warning: { icon: AlertTriangle, color: "#C77C02", bg: "#FFFBEB", border: "#FDE68A" },
     danger: { icon: AlertTriangle, color: "#C62828", bg: "#FEF2F2", border: "#FECACA" },
     success: { icon: CheckCircle, color: "#16803C", bg: "#F0FDF4", border: "#86EFAC" },
   };
-  const { icon: Icon, color, bg, border } = typeConfig[notif.type];
-
-  return (
-    <div
-      className="rounded-xl p-4 flex items-start gap-3 relative"
-      style={{
-        background: notif.read ? "white" : bg,
-        border: `1px solid ${notif.read ? BORDER : border}`,
-        opacity: notif.read ? 0.85 : 1,
-      }}
-    >
-      {!notif.read && <div className="absolute top-3 right-3 w-2 h-2 rounded-full" style={{ background: color }} />}
-
-      <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: notif.read ? BG : bg }}>
-        <Icon size={15} style={{ color }} />
-      </div>
-
-      <div className="flex-1 min-w-0">
-        <div className="flex items-start justify-between gap-4 mb-0.5">
-          <div className="font-semibold text-sm" style={{ color: TXT }}>{notif.title}</div>
-          <span className="text-xs flex-shrink-0" style={{ color: TXT2 }}>{notif.timestamp}</span>
-        </div>
-        <p className="text-xs leading-relaxed" style={{ color: TXT2 }}>{notif.message}</p>
-        <div className="flex items-center gap-3 mt-2">
-          {notif.inspection_id && (
-            <Link
-              to={`/app/compliance/${notif.inspection_id}`}
-              className="text-xs font-medium no-underline hover:opacity-80"
-              style={{ color: B }}
-            >
-              View Inspection →
-            </Link>
-          )}
-          {!notif.read && (
-            <button onClick={() => onRead(notif.id)} className="text-xs" style={{ color: TXT2 }}>
-              Mark as read
-            </button>
-          )}
-        </div>
-      </div>
-
-      <button
-        onClick={() => onDismiss(notif.id)}
-        className="p-1 rounded hover:bg-gray-100 transition-colors flex-shrink-0 ml-1"
-        style={{ color: TXT2 }}
-      >
-        <X size={12} />
-      </button>
-    </div>
-  );
-}
-
-export default function Notifications() {
-  const [notifs, setNotifs] = useState(mockNotifications);
-  const unread = notifs.filter(n => !n.read).length;
-
-  const markRead = (id: string) => setNotifs(prev => prev.map(n => n.id === id ? { ...n, read: true } : n));
-  const dismiss = (id: string) => setNotifs(prev => prev.filter(n => n.id !== id));
-  const markAll = () => setNotifs(prev => prev.map(n => ({ ...n, read: true })));
 
   return (
     <div className="p-6 md:p-8 space-y-6" style={{ background: BG, minHeight: "100%" }}>
       <div className="flex items-center justify-between">
         <div>
-          <div className="flex items-center gap-3 mb-1">
-            <h1 className="text-xl font-bold" style={{ color: N }}>Notifications</h1>
-            {unread > 0 && (
-              <span className="text-xs font-bold px-2 py-0.5 rounded-full text-white" style={{ background: "#C62828" }}>
-                {unread} Unread
-              </span>
-            )}
-          </div>
-          <p className="text-sm" style={{ color: TXT2 }}>Inspection alerts, AI analysis updates, and system notifications</p>
+          <h1 className="text-xl font-bold mb-1" style={{ color: N }}>Notifications</h1>
+          <p className="text-sm" style={{ color: TXT2 }}>System alerts, inspection updates, and regulatory notices</p>
         </div>
-        {unread > 0 && (
-          <button onClick={markAll} className="flex items-center gap-2 text-xs font-medium px-3 py-2 rounded-lg border transition-colors hover:bg-gray-50" style={{ borderColor: BORDER, color: TXT2 }}>
-            <Check size={13} /> Mark All Read
-          </button>
-        )}
+        <button
+          onClick={markAllRead}
+          className="btn-secondary px-3 py-1.5 text-xs flex items-center gap-1.5"
+        >
+          <Check size={13} /> Mark All as Read
+        </button>
       </div>
 
-      {/* Unread */}
-      {notifs.filter(n => !n.read).length > 0 && (
-        <div>
-          <div className="text-xs font-semibold mb-3" style={{ color: TXT2 }}>UNREAD ({unread})</div>
-          <div className="space-y-3">
-            {notifs.filter(n => !n.read).map(n => (
-              <NotifItem key={n.id} notif={n} onRead={markRead} onDismiss={dismiss} />
-            ))}
-          </div>
-        </div>
-      )}
+      <div className="space-y-3">
+        {notifications.map((notif) => {
+          const cfg = typeConfig[notif.type];
+          const Icon = cfg.icon;
+          return (
+            <div
+              key={notif.id}
+              className="rounded-xl p-4 flex items-start gap-3 relative transition-all"
+              style={{
+                background: notif.read ? "white" : cfg.bg,
+                border: `1px solid ${notif.read ? BORDER : cfg.border}`,
+                opacity: notif.read ? 0.85 : 1,
+              }}
+            >
+              <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: notif.read ? BG : cfg.bg }}>
+                <Icon size={15} style={{ color: cfg.color }} />
+              </div>
 
-      {/* Read */}
-      {notifs.filter(n => n.read).length > 0 && (
-        <div>
-          <div className="text-xs font-semibold mb-3" style={{ color: TXT2 }}>EARLIER</div>
-          <div className="space-y-3">
-            {notifs.filter(n => n.read).map(n => (
-              <NotifItem key={n.id} notif={n} onRead={markRead} onDismiss={dismiss} />
-            ))}
-          </div>
-        </div>
-      )}
-
-      {notifs.length === 0 && (
-        <div className="text-center py-16">
-          <Bell size={32} style={{ color: "#C0CBD6", margin: "0 auto 12px" }} />
-          <div className="font-semibold text-sm mb-1" style={{ color: TXT2 }}>No notifications</div>
-          <div className="text-xs" style={{ color: "#9CAAB5" }}>You're all caught up.</div>
-        </div>
-      )}
+              <div className="flex-1 min-w-0">
+                <div className="flex items-start justify-between gap-4 mb-0.5">
+                  <div className="font-semibold text-sm" style={{ color: TXT }}>{notif.title}</div>
+                  <span className="text-xs text-gray-400 whitespace-nowrap">{notif.timestamp}</span>
+                </div>
+                <div className="text-xs text-gray-600 mb-2">{notif.message}</div>
+                <div className="flex items-center gap-3">
+                  {notif.link && (
+                    <Link to={notif.link} className="text-xs font-semibold hover:underline" style={{ color: B }}>
+                      Open Link &rarr;
+                    </Link>
+                  )}
+                  {!notif.read && (
+                    <button
+                      onClick={() => markOneRead(notif.id)}
+                      className="text-xs text-gray-500 hover:text-gray-700 cursor-pointer"
+                    >
+                      Mark read
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }

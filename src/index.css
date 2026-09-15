@@ -90,16 +90,17 @@ html { scroll-behavior: smooth; }
   transform: translateY(-1.5px);
 }
 
-/* Badge styles (Solid Tactile) */
+/* Badge styles (Solid Tactile - Human-Crafted 3D) */
 .badge-high,
 .pill-high,
 .pill-danger { 
   background: linear-gradient(180deg, #FEF2F2 0%, #FEE2E2 100%) !important;
   border: 1px solid #FCA5A5 !important;
+  border-bottom: 2px solid #EF4444 !important;
   box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 2px rgba(220, 38, 38, 0.12) !important;
-  color: #B91C1C !important;
+  color: #991B1B !important;
   font-weight: 700;
-  border-radius: 9999px;
+  border-radius: 0.5rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -110,10 +111,11 @@ html { scroll-behavior: smooth; }
 .pill-warning { 
   background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%) !important;
   border: 1px solid #FDE68A !important;
+  border-bottom: 2px solid #F59E0B !important;
   box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 2px rgba(217, 119, 6, 0.12) !important;
-  color: #B45309 !important;
+  color: #92400E !important;
   font-weight: 700;
-  border-radius: 9999px;
+  border-radius: 0.5rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -125,10 +127,11 @@ html { scroll-behavior: smooth; }
 .pill-success { 
   background: linear-gradient(180deg, #F0FDF4 0%, #DCFCE7 100%) !important;
   border: 1px solid #86EFAC !important;
+  border-bottom: 2px solid #22C55E !important;
   box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 2px rgba(22, 163, 74, 0.12) !important;
-  color: #15803D !important;
+  color: #166534 !important;
   font-weight: 700;
-  border-radius: 9999px;
+  border-radius: 0.5rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -139,10 +142,11 @@ html { scroll-behavior: smooth; }
 .pill-info { 
   background: linear-gradient(180deg, #EFF6FF 0%, #DBEAFE 100%) !important;
   border: 1px solid #93C5FD !important;
+  border-bottom: 2px solid #3B82F6 !important;
   box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 2px rgba(29, 78, 216, 0.12) !important;
-  color: #1D4ED8 !important;
+  color: #1E40AF !important;
   font-weight: 700;
-  border-radius: 9999px;
+  border-radius: 0.5rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -151,10 +155,11 @@ html { scroll-behavior: smooth; }
 .pill-cyan { 
   background: linear-gradient(180deg, #ECFEFF 0%, #CFFAFE 100%) !important;
   border: 1px solid #A5F3FC !important;
+  border-bottom: 2px solid #06B6D4 !important;
   box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 2px rgba(8, 145, 178, 0.12) !important;
   color: #0E7490 !important;
   font-weight: 700;
-  border-radius: 9999px;
+  border-radius: 0.5rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -163,10 +168,11 @@ html { scroll-behavior: smooth; }
 .badge-issue { 
   background: linear-gradient(180deg, #FEF2F2 0%, #FEE2E2 100%) !important;
   border: 1px solid #FCA5A5 !important;
+  border-bottom: 2px solid #EF4444 !important;
   box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 2px rgba(220, 38, 38, 0.12) !important;
-  color: #B91C1C !important;
+  color: #991B1B !important;
   font-weight: 700;
-  border-radius: 9999px;
+  border-radius: 0.5rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -206,89 +212,161 @@ html { scroll-behavior: smooth; }
 .stagger-children > *:nth-child(5) { animation-delay: 240ms; }
 .stagger-children > *:nth-child(6) { animation-delay: 300ms; }
 
-/* ── Human-Crafted Button & UI Design System ── */
+/* ── Human-Crafted 3D Solid Buttons ── */
 
-/* Primary Action Button */
-.btn-primary {
+/* Primary 3D Blue Button */
+.btn-primary,
+.btn-solid-blue {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   font-weight: 600;
-  border-radius: 0.75rem;
+  border-radius: 0.625rem;
   font-size: 0.875rem;
   line-height: 1.25rem;
   color: #ffffff !important;
-  background: linear-gradient(180deg, #1d72f0 0%, #1257c0 100%);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  border: 1px solid #1d4ed8;
+  border-top-color: rgba(255, 255, 255, 0.4);
+  border-bottom: 2.5px solid #1e3a8a;
   box-shadow: 
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    0 1px 2px rgba(10, 37, 64, 0.12),
-    0 4px 14px rgba(23, 105, 224, 0.32);
-  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 1px 3px rgba(15, 23, 42, 0.12),
+    0 4px 12px rgba(37, 99, 235, 0.28);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+  transition: all 0.12s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
   text-decoration: none;
   position: relative;
   user-select: none;
 }
 
-.btn-primary:hover {
-  background: linear-gradient(180deg, #257df7 0%, #1562d4 100%);
+.btn-primary:hover,
+.btn-solid-blue:hover {
+  background: linear-gradient(180deg, #3b82f6 0%, #1e40af 100%);
+  border-color: #1e40af;
+  border-top-color: rgba(255, 255, 255, 0.5);
   box-shadow: 
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 2px 4px rgba(10, 37, 64, 0.15),
-    0 6px 20px rgba(23, 105, 224, 0.42);
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 2px 6px rgba(37, 99, 235, 0.35),
+    0 6px 18px rgba(37, 99, 235, 0.35);
   transform: translateY(-1px);
 }
 
-.btn-primary:active {
-  background: linear-gradient(180deg, #1358c2 0%, #0e48a3 100%);
+.btn-primary:active,
+.btn-solid-blue:active {
+  background: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 100%);
+  border-bottom-width: 1px;
   box-shadow: 
-    inset 0 1px 2px rgba(0, 0, 0, 0.25),
-    0 1px 2px rgba(10, 37, 64, 0.1);
-  transform: translateY(0.5px) scale(0.99);
+    inset 0 2px 4px rgba(0, 0, 0, 0.3),
+    0 1px 2px rgba(15, 23, 42, 0.1);
+  transform: translateY(1.5px);
 }
 
-.btn-primary:disabled {
-  opacity: 0.55;
+.btn-primary:disabled,
+.btn-solid-blue:disabled {
+  opacity: 0.5;
   cursor: not-allowed;
   transform: none !important;
   box-shadow: none !important;
+  border-bottom-width: 1px !important;
 }
 
-/* Secondary Button (Light Backgrounds) */
-.btn-secondary {
+/* Solid 3D Red Button (Violation / Danger / Reject) */
+.btn-danger,
+.btn-danger-solid,
+.btn-solid-red,
+.btn-violation {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  font-weight: 500;
-  border-radius: 0.75rem;
+  font-weight: 600;
+  border-radius: 0.625rem;
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: #102A43;
-  background: #ffffff;
-  border: 1px solid #D9E2EC;
-  box-shadow: 0 1px 2px rgba(10, 37, 64, 0.05);
-  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #ffffff !important;
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 50%, #b91c1c 100%);
+  border: 1px solid #b91c1c;
+  border-top-color: rgba(255, 255, 255, 0.4);
+  border-bottom: 2.5px solid #7f1d1d;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 1px 3px rgba(15, 23, 42, 0.15),
+    0 4px 14px rgba(220, 38, 38, 0.32);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.28);
+  transition: all 0.12s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
   text-decoration: none;
   user-select: none;
 }
 
-.btn-secondary:hover {
-  background: #F8FAFC;
-  border-color: #BAC7D5;
-  color: #0A2540;
-  box-shadow: 0 2px 6px rgba(10, 37, 64, 0.08);
+.btn-danger:hover,
+.btn-danger-solid:hover,
+.btn-solid-red:hover,
+.btn-violation:hover {
+  background: linear-gradient(180deg, #f87171 0%, #ef4444 50%, #dc2626 100%);
+  border-color: #991b1b;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 2px 6px rgba(220, 38, 38, 0.4),
+    0 6px 18px rgba(220, 38, 38, 0.38);
   transform: translateY(-1px);
 }
 
-.btn-secondary:active {
-  background: #F0F4F8;
-  border-color: #BAC7D5;
-  transform: translateY(0.5px) scale(0.99);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+.btn-danger:active,
+.btn-danger-solid:active,
+.btn-solid-red:active,
+.btn-violation:active {
+  background: linear-gradient(180deg, #b91c1c 0%, #991b1b 100%);
+  border-bottom-width: 1px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+  transform: translateY(1.5px);
+}
+
+/* Solid 3D Secondary Button (Tactile White) */
+.btn-secondary,
+.btn-solid-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border-radius: 0.625rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #1e293b;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid #cbd5e1;
+  border-bottom: 2px solid #94a3b8;
+  box-shadow: 
+    inset 0 1px 0 #ffffff,
+    0 1px 2px rgba(15, 23, 42, 0.06);
+  transition: all 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  text-decoration: none;
+  user-select: none;
+}
+
+.btn-secondary:hover,
+.btn-solid-secondary:hover {
+  background: #ffffff;
+  border-color: #94a3b8;
+  border-bottom-color: #64748b;
+  color: #0f172a;
+  box-shadow: 
+    inset 0 1px 0 #ffffff,
+    0 2px 5px rgba(15, 23, 42, 0.09);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active,
+.btn-solid-secondary:active {
+  background: #f1f5f9;
+  border-bottom-width: 1px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+  transform: translateY(1px);
 }
 
 /* Dark Glass Button (Dark Surfaces) */
@@ -332,6 +410,164 @@ html { scroll-behavior: smooth; }
   background: linear-gradient(180deg, #0D2849 0%, #091C34 100%);
   transform: translateY(0.5px) scale(0.99);
 }
+
+/* Solid Sky Button (Supply Consignment) */
+.btn-sky-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #ffffff !important;
+  background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+  border: 1px solid #38bdf8;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 1px 2px rgba(10, 37, 64, 0.12),
+    0 4px 14px rgba(2, 132, 199, 0.35);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  text-decoration: none;
+  user-select: none;
+}
+.btn-sky-solid:hover {
+  background: linear-gradient(180deg, #0396de 0%, #0274b3 100%);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 2px 5px rgba(10, 37, 64, 0.18),
+    0 6px 20px rgba(2, 132, 199, 0.45);
+  transform: translateY(-1px);
+}
+.btn-sky-solid:active {
+  background: linear-gradient(180deg, #026ca7 0%, #015685 100%);
+  transform: translateY(0.5px) scale(0.99);
+}
+
+/* Solid Danger Button */
+.btn-danger-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #ffffff !important;
+  background: linear-gradient(180deg, #dc2626 0%, #b91c1c 100%);
+  border: 1px solid #f87171;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 1px 2px rgba(10, 37, 64, 0.12),
+    0 4px 14px rgba(220, 38, 38, 0.3);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  text-decoration: none;
+  user-select: none;
+}
+.btn-danger-solid:hover {
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+  transform: translateY(-1px);
+}
+
+/* Solid Warning Button */
+.btn-warning-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #ffffff !important;
+  background: linear-gradient(180deg, #d97706 0%, #b45309 100%);
+  border: 1px solid #fbbf24;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 1px 2px rgba(10, 37, 64, 0.12),
+    0 4px 14px rgba(217, 119, 6, 0.3);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  text-decoration: none;
+  user-select: none;
+}
+.btn-warning-solid:hover {
+  background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+  transform: translateY(-1px);
+}
+
+/* Solid Purple Button */
+.btn-purple-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #ffffff !important;
+  background: linear-gradient(180deg, #7e22ce 0%, #6b21a8 100%);
+  border: 1px solid #c084fc;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 1px 2px rgba(10, 37, 64, 0.12),
+    0 4px 14px rgba(126, 34, 206, 0.3);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  text-decoration: none;
+  user-select: none;
+}
+.btn-purple-solid:hover {
+  background: linear-gradient(180deg, #9333ea 0%, #7e22ce 100%);
+  transform: translateY(-1px);
+}
+
+/* Solid Emerald / Green Button */
+.btn-emerald-solid,
+.btn-solid-emerald,
+.btn-success-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #ffffff !important;
+  background: linear-gradient(180deg, #059669 0%, #047857 100%);
+  border: 1px solid #34d399;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 1px 2px rgba(10, 37, 64, 0.12),
+    0 4px 14px rgba(5, 150, 105, 0.35);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  text-decoration: none;
+  user-select: none;
+}
+.btn-emerald-solid:hover,
+.btn-solid-emerald:hover,
+.btn-success-solid:hover {
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 2px 5px rgba(10, 37, 64, 0.18),
+    0 6px 20px rgba(5, 150, 105, 0.45);
+  transform: translateY(-1px);
+}
+.btn-emerald-solid:active,
+.btn-solid-emerald:active,
+.btn-success-solid:active {
+  background: linear-gradient(180deg, #047857 0%, #065f46 100%);
+  transform: translateY(0.5px) scale(0.99);
+}
+
 
 /* ── Solid Human-Crafted Dark Box / Container ── */
 .solid-dark-box {
@@ -439,67 +675,477 @@ html { scroll-behavior: smooth; }
   color: #334155 !important;
 }
 
-/* Danger / Reject Button */
-.btn-danger {
+/* ── Inspector Action Buttons (Human-Crafted 3D Tactile) ── */
+.btn-3d-action-blue {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  font-weight: 600;
-  border-radius: 0.75rem;
-  font-size: 0.875rem;
-  color: #ffffff !important;
-  background: linear-gradient(180deg, #dc2626 0%, #b91c1c 100%);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(220, 38, 38, 0.3);
-  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  gap: 0.375rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.5rem;
+  color: #1d4ed8 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+  border: 1px solid #bfdbfe;
+  border-bottom: 2.5px solid #3b82f6;
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(29, 78, 216, 0.08);
+  transition: all 0.12s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
-  text-decoration: none;
+  user-select: none;
 }
-.btn-danger:hover {
-  background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+.btn-3d-action-blue:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  border-bottom-color: #2563eb;
   transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 #ffffff, 0 3px 6px rgba(29, 78, 216, 0.15);
 }
-.btn-danger:active {
-  transform: translateY(0.5px) scale(0.99);
+.btn-3d-action-blue:active {
+  background: #dbeafe;
+  border-bottom-width: 1px;
+  transform: translateY(1.5px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
-/* Success Button */
-.btn-success {
+.btn-3d-action-amber {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  font-weight: 600;
-  border-radius: 0.75rem;
-  font-size: 0.875rem;
-  color: #ffffff !important;
-  background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(22, 163, 74, 0.3);
-  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  gap: 0.375rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.5rem;
+  color: #b45309 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+  border: 1px solid #fde68a;
+  border-bottom: 2.5px solid #d97706;
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(217, 119, 6, 0.08);
+  transition: all 0.12s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
-  text-decoration: none;
+  user-select: none;
 }
-.btn-success:hover {
-  background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+.btn-3d-action-amber:hover {
+  background: #fffbeb;
+  border-color: #fcd34d;
+  border-bottom-color: #b45309;
   transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 #ffffff, 0 3px 6px rgba(217, 119, 6, 0.15);
 }
-.btn-success:active {
-  transform: translateY(0.5px) scale(0.99);
+.btn-3d-action-amber:active {
+  background: #fef3c7;
+  border-bottom-width: 1px;
+  transform: translateY(1.5px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
-/* Human-Crafted Tactile Solid Card */
+.btn-3d-action-purple {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.5rem;
+  color: #7e22ce !important;
+  background: linear-gradient(180deg, #ffffff 0%, #faf5ff 100%);
+  border: 1px solid #e9d5ff;
+  border-bottom: 2.5px solid #9333ea;
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(147, 51, 234, 0.08);
+  transition: all 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  user-select: none;
+}
+.btn-3d-action-purple:hover {
+  background: #faf5ff;
+  border-color: #d8b4fe;
+  border-bottom-color: #7e22ce;
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 #ffffff, 0 3px 6px rgba(147, 51, 234, 0.15);
+}
+.btn-3d-action-purple:active {
+  background: #f3e8ff;
+  border-bottom-width: 1px;
+  transform: translateY(1.5px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.btn-3d-action-orange {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.5rem;
+  color: #c2410c !important;
+  background: linear-gradient(180deg, #ffffff 0%, #fff7ed 100%);
+  border: 1px solid #fed7aa;
+  border-bottom: 2.5px solid #ea580c;
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(234, 88, 12, 0.08);
+  transition: all 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  user-select: none;
+}
+.btn-3d-action-orange:hover {
+  background: #fff7ed;
+  border-color: #fdba74;
+  border-bottom-color: #c2410c;
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 #ffffff, 0 3px 6px rgba(234, 88, 12, 0.15);
+}
+.btn-3d-action-orange:active {
+  background: #ffedd5;
+  border-bottom-width: 1px;
+  transform: translateY(1.5px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.btn-3d-action-slate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.5rem;
+  color: #334155 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid #cbd5e1;
+  border-bottom: 2.5px solid #64748b;
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(100, 116, 139, 0.08);
+  transition: all 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  user-select: none;
+}
+.btn-3d-action-slate:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+  border-bottom-color: #475569;
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 #ffffff, 0 3px 6px rgba(100, 116, 139, 0.15);
+}
+.btn-3d-action-slate:active {
+  background: #f1f5f9;
+  border-bottom-width: 1px;
+  transform: translateY(1.5px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.btn-3d-action-emerald {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.5rem;
+  color: #166534 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+  border: 1px solid #bbf7d0;
+  border-bottom: 2.5px solid #22c55e;
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(22, 163, 74, 0.08);
+  transition: all 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  user-select: none;
+}
+.btn-3d-action-emerald:hover {
+  background: #f0fdf4;
+  border-color: #86efac;
+  border-bottom-color: #16a34a;
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 #ffffff, 0 3px 6px rgba(22, 163, 74, 0.15);
+}
+.btn-3d-action-emerald:active {
+  background: #dcfce7;
+  border-bottom-width: 1px;
+  transform: translateY(1.5px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* ── Solid 3D Color Icon Boxes (Physical Micro-Tiles) ── */
+.icon-box-3d-red {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 50%, #b91c1c 100%) !important;
+  border: 1px solid #b91c1c !important;
+  border-top-color: #fca5a5 !important;
+  border-bottom: 2.5px solid #7f1d1d !important;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 2px 5px rgba(185, 28, 28, 0.35) !important;
+  border-radius: 0.625rem;
+  color: #ffffff !important;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.icon-box-3d-red:hover {
+  transform: translateY(-1px);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 4px 8px rgba(185, 28, 28, 0.45) !important;
+}
+
+.icon-box-3d-blue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 50%, #1e40af 100%) !important;
+  border: 1px solid #1d4ed8 !important;
+  border-top-color: #93c5fd !important;
+  border-bottom: 2.5px solid #1e3a8a !important;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 2px 5px rgba(29, 78, 216, 0.35) !important;
+  border-radius: 0.625rem;
+  color: #ffffff !important;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.icon-box-3d-blue:hover {
+  transform: translateY(-1px);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 4px 8px rgba(29, 78, 216, 0.45) !important;
+}
+
+.icon-box-3d-green {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #16a34a 0%, #15803d 50%, #166534 100%) !important;
+  border: 1px solid #15803d !important;
+  border-top-color: #86efac !important;
+  border-bottom: 2.5px solid #14532d !important;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 2px 5px rgba(21, 128, 61, 0.35) !important;
+  border-radius: 0.625rem;
+  color: #ffffff !important;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.icon-box-3d-green:hover {
+  transform: translateY(-1px);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 4px 8px rgba(21, 128, 61, 0.45) !important;
+}
+
+.icon-box-3d-amber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #d97706 0%, #b45309 50%, #92400e 100%) !important;
+  border: 1px solid #b45309 !important;
+  border-top-color: #fde68a !important;
+  border-bottom: 2.5px solid #78350f !important;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 2px 5px rgba(180, 83, 9, 0.35) !important;
+  border-radius: 0.625rem;
+  color: #ffffff !important;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.icon-box-3d-amber:hover {
+  transform: translateY(-1px);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 4px 8px rgba(180, 83, 9, 0.45) !important;
+}
+
+.icon-box-3d-purple {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #7c3aed 0%, #6d28d9 50%, #5b21b6 100%) !important;
+  border: 1px solid #6d28d9 !important;
+  border-top-color: #c4b5fd !important;
+  border-bottom: 2.5px solid #4c1d95 !important;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 2px 5px rgba(109, 40, 217, 0.35) !important;
+  border-radius: 0.625rem;
+  color: #ffffff !important;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.icon-box-3d-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%) !important;
+  border: 1px solid #334155 !important;
+  border-top-color: #64748b !important;
+  border-bottom: 2.5px solid #020617 !important;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 2px 5px rgba(0, 0, 0, 0.35) !important;
+  border-radius: 0.625rem;
+  color: #38bdf8 !important;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.icon-box-3d-slate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%) !important;
+  border: 1px solid #cbd5e1 !important;
+  border-top-color: #ffffff !important;
+  border-bottom: 2.5px solid #94a3b8 !important;
+  box-shadow: 
+    inset 0 1px 0 #ffffff,
+    0 1px 3px rgba(15, 23, 42, 0.08) !important;
+  border-radius: 0.625rem;
+  color: #334155 !important;
+  flex-shrink: 0;
+}
+
+/* ── Solid 3D Badges (Human-Crafted Chips) ── */
+.badge-3d-blue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 700;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.45rem;
+  color: #1e40af !important;
+  background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%) !important;
+  border: 1px solid #bfdbfe !important;
+  border-bottom: 2px solid #60a5fa !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(29, 78, 216, 0.08) !important;
+}
+
+.badge-3d-green {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 700;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.45rem;
+  color: #166534 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%) !important;
+  border: 1px solid #bbf7d0 !important;
+  border-bottom: 2px solid #4ade80 !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(22, 163, 74, 0.08) !important;
+}
+
+.badge-3d-red {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 700;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.45rem;
+  color: #991b1b !important;
+  background: linear-gradient(180deg, #ffffff 0%, #fef2f2 100%) !important;
+  border: 1px solid #fecaca !important;
+  border-bottom: 2px solid #f87171 !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(220, 38, 38, 0.08) !important;
+}
+
+.badge-3d-amber {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 700;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.45rem;
+  color: #92400e !important;
+  background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%) !important;
+  border: 1px solid #fde68a !important;
+  border-bottom: 2px solid #f59e0b !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(217, 119, 6, 0.08) !important;
+}
+
+.badge-3d-purple {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 700;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.45rem;
+  color: #6b21a8 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #faf5ff 100%) !important;
+  border: 1px solid #e9d5ff !important;
+  border-bottom: 2px solid #c084fc !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(147, 51, 234, 0.08) !important;
+}
+
+.badge-3d-slate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 700;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.45rem;
+  color: #334155 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+  border: 1px solid #cbd5e1 !important;
+  border-bottom: 2px solid #94a3b8 !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(100, 116, 139, 0.08) !important;
+}
+
+/* ── Solid 3D Boxes & Cards (High-Craft Depth) ── */
+.box-3d,
+.card-3d,
 .solid-card,
 .human-card {
   background: linear-gradient(180deg, #FFFFFF 0%, #FAFCFF 100%) !important;
   border: 1px solid #CBD5E1 !important;
+  border-bottom: 2.5px solid #94A3B8 !important;
   box-shadow: 
     inset 0 1px 0 #FFFFFF,
-    0 1px 2px rgba(10, 37, 64, 0.05),
-    0 4px 14px -2px rgba(10, 37, 64, 0.06) !important;
-  border-radius: 1rem;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    0 1px 2px rgba(15, 23, 42, 0.05),
+    0 4px 14px -2px rgba(15, 23, 42, 0.06) !important;
+  border-radius: 0.875rem;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.box-3d:hover,
+.card-3d:hover,
+.solid-card:hover,
+.human-card:hover {
+  border-color: #94A3B8 !important;
+  border-bottom-color: #64748B !important;
+  box-shadow: 
+    inset 0 1px 0 #FFFFFF,
+    0 2px 6px rgba(15, 23, 42, 0.07),
+    0 10px 24px -4px rgba(15, 23, 42, 0.12) !important;
+  transform: translateY(-1.5px);
+}
+
+.box-3d-dark {
+  background: linear-gradient(180deg, #0e2847 0%, #081a2f 100%) !important;
+  border: 1px solid #1e4976 !important;
+  border-top-color: #2b619a !important;
+  border-bottom: 3px solid #040e1c !important;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 4px 18px rgba(0, 0, 0, 0.4) !important;
+  border-radius: 0.875rem;
 }
 
 .solid-card:hover,

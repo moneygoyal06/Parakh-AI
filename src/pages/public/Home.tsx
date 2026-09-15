@@ -2,10 +2,13 @@ import { Link } from "react-router";
 import {
   Camera, Package, Search, CheckCircle, AlertTriangle, FileText,
   Shield, ClipboardList, BarChart3, ChevronRight, ArrowRight,
-  Scan, Scale, MapPin, Calendar, ChevronDown, FileSearch,
+  Scan, Scale, MapPin, Calendar, ChevronDown, FileSearch, Boxes, ShieldAlert,
 } from "lucide-react";
+
 import { useState } from "react";
 import { getSolidIconBadgeProps } from "../../utils/iconBadge";
+import { useAuth } from "../../contexts/AuthContext";
+
 
 const N = "#0A2540";
 const ND = "#061A2E";
@@ -61,6 +64,8 @@ function FAQItem({ q, a }: { q: string; a: string }) {
 // ─── Home Page ────────────────────────────────────────────────────────────────
 
 export default function Home() {
+  const { role } = useAuth();
+
   return (
     <div>
 
@@ -104,31 +109,129 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-16 items-center">
             {/* Left */}
             <div className="space-y-8">
-              <div>
-                <h1 className="font-bold leading-tight mb-5" style={{ fontSize: "clamp(2rem, 4vw, 3rem)", color: "white" }}>
-                  Smarter Inspections.<br />
-                  <span style={{ color: C }}>Stronger Compliance.</span>
-                </h1>
-                <p className="text-base leading-relaxed" style={{ color: "#D9E2EC" }}>
-                  PARAKH AI assists inspectors in analyzing package labels, identifying potential declaration issues, highlighting visual evidence, prioritizing inspection risk and generating structured inspection reports.
-                </p>
+              {role === "CONSUMER" || role === "USER" ? (
+                <div>
+                  <h1 className="font-bold leading-tight mb-5" style={{ fontSize: "clamp(2rem, 4vw, 3rem)", color: "white" }}>
+                    Report a Possible <br />
+                    <span style={{ color: "#EF4444" }}>MRP Violation</span>
+                  </h1>
+                  <p className="text-base leading-relaxed" style={{ color: "#D9E2EC" }}>
+                    Capture the evidence. PARAKH verifies the report and routes it to the relevant Legal Metrology jurisdiction.
+                  </p>
+                  <div className="flex flex-wrap items-center gap-3.5 pt-6">
+                    <Link
+                      to="/consumer/report"
+                      className="px-7 py-3.5 text-sm font-bold text-white rounded-lg flex items-center gap-2 cursor-pointer hover:brightness-110 transition-all shadow-md no-underline"
+                      style={{ backgroundColor: "#DC2626" }}
+                    >
+                      <ShieldAlert size={18} />
+                      <span>Report a Violation</span>
+                      <ChevronRight size={15} />
+                    </Link>
+                    <Link
+                      to="/consumer"
+                      className="btn-dark-solid px-6 py-3.5 text-sm flex items-center gap-2 no-underline"
+                    >
+                      <FileText size={16} />
+                      <span>View My Reports</span>
+                    </Link>
+                  </div>
+                </div>
+              ) : (
+                <div>
+                  <h1 className="font-bold leading-tight mb-5" style={{ fontSize: "clamp(2rem, 4vw, 3rem)", color: "white" }}>
+                    Smarter Inspections.<br />
+                    <span style={{ color: C }}>Stronger Compliance.</span>
+                  </h1>
+                  <p className="text-base leading-relaxed" style={{ color: "#D9E2EC" }}>
+                    PARAKH AI assists inspectors in analyzing package labels, identifying potential declaration issues, highlighting visual evidence, prioritizing inspection risk and generating structured inspection reports.
+                  </p>
+                  <div className="flex flex-wrap items-center gap-3.5 pt-6">
+                    <Link
+                      to="/app/new-inspection"
+                      className="btn-primary px-6 py-3.5 text-sm flex items-center gap-2"
+                    >
+                      <Search size={15} />
+                      <span>Start Inspection</span>
+                      <ChevronRight size={15} />
+                    </Link>
+                    <Link
+                      to="/app/supply-inspection"
+                      className="btn-sky-solid px-6 py-3.5 text-sm flex items-center gap-2"
+                    >
+                      <Boxes size={16} />
+                      <span>Supply Inspection</span>
+                      <ChevronRight size={15} />
+                    </Link>
+                    <a
+                      href="#supply-intelligence"
+                      className="btn-dark-solid px-5 py-3.5 text-sm"
+                    >
+                      Explore Workflows
+                    </a>
+                  </div>
+                </div>
+              )}
+
+              {/* Workflow Indicators */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                {role === "USER" ? (
+                  <>
+                    <div className="solid-dark-box p-4" style={{ borderColor: "rgba(220, 38, 38, 0.4)" }}>
+                      <div className="flex items-center gap-2 text-xs font-bold text-red-400 mb-1.5">
+                        <span className="solid-dark-icon w-5 h-5 text-[10px] text-red-400 bg-red-950/50">
+                          <ShieldAlert size={12} />
+                        </span>
+                        <span>File Violation Report</span>
+                      </div>
+                      <p className="text-xs text-slate-300 leading-relaxed">
+                        Flag defective packages &bull; Upload photos &bull; Report missing MRP, net quantity, or date declarations
+                      </p>
+                    </div>
+                    <div className="solid-dark-box p-4" style={{ borderColor: "#245c99" }}>
+                      <div className="flex items-center gap-2 text-xs font-bold text-sky-300 mb-1.5">
+                        <span className="solid-dark-icon w-5 h-5 text-[10px]">
+                          <ClipboardList size={12} />
+                        </span>
+                        <span>Official Enforcement Routing</span>
+                      </div>
+                      <p className="text-xs text-slate-300 leading-relaxed">
+                        Consumer complaints are logged and directly forwarded to authorized Legal Metrology inspection officers
+                      </p>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="solid-dark-box p-4">
+                      <div className="flex items-center gap-2 text-xs font-bold text-white mb-1.5">
+                        <span className="solid-dark-icon w-5 h-5 text-[10px]">
+                          <Search size={12} />
+                        </span>
+                        <span>Start Inspection</span>
+                      </div>
+                      <p className="text-xs text-slate-300 leading-relaxed">
+                        Single product &bull; Live camera / image &bull; Detailed declaration OCR & evidence analysis
+                      </p>
+                    </div>
+                    <div className="solid-dark-box p-4" style={{ borderColor: "#245c99" }}>
+                      <div className="flex items-center gap-2 text-xs font-bold text-sky-300 mb-1.5">
+                        <span className="solid-dark-icon w-5 h-5 text-[10px]">
+                          <Boxes size={12} />
+                        </span>
+                        <span>Supply Inspection</span>
+                        <span className="solid-tag text-[9px] font-extrabold uppercase px-1.5 py-0.5 ml-auto text-sky-300" style={{ background: "#0c2b4d", borderColor: "#1c4f82", color: "#38bdf8" }}>
+                          Batch
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-300 leading-relaxed">
+                        Large consignments &bull; Upload up to 50 images &bull; Rapid AI screening &bull; Risk-based priority queue
+                      </p>
+                    </div>
+                  </>
+                )}
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 pt-1">
-                <Link
-                  to="/app/new-inspection"
-                  className="btn-primary px-7 py-3.5 text-sm"
-                >
-                  <span>Start Inspection</span>
-                  <ChevronRight size={16} />
-                </Link>
-                <a
-                  href="#how-it-works"
-                  className="btn-dark-glass px-6 py-3.5 text-sm"
-                >
-                  Explore PARAKH AI
-                </a>
-              </div>
+
             </div>
 
             {/* Right side spacer to showcase the inspector in the photo */}
@@ -332,7 +435,150 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── SUPPLY INSPECTION / BATCH RISK INTELLIGENCE ───────────────────── */}
+      <section id="supply-intelligence" style={{ background: "#0A2540", color: "white" }} className="py-24 relative overflow-hidden">
+        {/* Ambient glow decoration */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto px-6 relative">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] px-3 py-1 rounded-md bg-sky-950 text-sky-300 border border-sky-800 font-mono">
+              CONSIGNMENT INTELLIGENCE
+            </span>
+            <h2 className="mt-4 font-bold text-3xl md:text-4xl text-white">
+              Screen the entire supply.<br />
+              <span style={{ color: "#38BDF8" }}>Inspect what matters first.</span>
+            </h2>
+            <p className="mt-4 text-base text-slate-300 leading-relaxed">
+              Upload multiple product images and let PARAKH AI identify, analyze and prioritize potentially high-risk products for inspector review.
+            </p>
+          </div>
+
+          {/* The WOW Transformation Banner */}
+          <div className="mb-12 p-6 rounded-2xl solid-dark-box">
+            <div className="text-[11px] font-extrabold uppercase tracking-widest text-sky-400 mb-4 text-center font-mono">
+              PARAKH AI SCREENING TRANSFORMATION
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 items-center text-center">
+              <div className="p-4 rounded-xl solid-dark-box" style={{ background: "#0c2847", borderColor: "#1c4f82" }}>
+                <div className="text-2xl font-black text-white">50</div>
+                <div className="text-xs font-semibold text-slate-300 mt-1 uppercase tracking-wider">Products Screened</div>
+              </div>
+              <div className="p-4 rounded-xl solid-dark-box" style={{ background: "#3b1116", borderColor: "#7f1d1d" }}>
+                <div className="text-2xl font-black text-red-400">08</div>
+                <div className="text-xs font-semibold text-red-300 mt-1 uppercase tracking-wider">High Risk Identified</div>
+              </div>
+              <div className="p-4 rounded-xl solid-dark-box" style={{ background: "#3b250d", borderColor: "#78350f" }}>
+                <div className="text-2xl font-black text-amber-400">#01</div>
+                <div className="text-xs font-semibold text-amber-300 mt-1 uppercase tracking-wider">Priority Queue Created</div>
+              </div>
+              <div className="p-4 rounded-xl solid-dark-box" style={{ background: "#0a345c", borderColor: "#0284c7" }}>
+                <div className="text-sm font-black text-sky-300">START WITH</div>
+                <div className="text-xl font-black text-white mt-0.5">PRODUCT #17</div>
+                <div className="text-[10px] text-sky-300 mt-0.5 font-medium">MRP & Quantity Concern</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Core Value Proposition Callout & Preview Queue */}
+          <div className="grid md:grid-cols-12 gap-8 items-center">
+            <div className="md:col-span-5 space-y-6">
+              <div className="p-6 rounded-2xl solid-dark-box space-y-3">
+                <h3 className="font-bold text-lg text-white">High-Volume Consignment Triage</h3>
+                <p className="text-sm text-slate-300 leading-relaxed">
+                  Inspectors receiving large wholesale shipments or retail consignments no longer need to manually open and examine 50 individual packages one-by-one.
+                </p>
+                <div className="p-4 rounded-xl solid-dark-box text-xs text-sky-200" style={{ background: "#0a2a4d", borderColor: "#1e5288" }}>
+                  <strong className="text-white block mb-1 font-semibold">The PARAKH Promise:</strong>
+                  "PARAKH AI doesn't make the inspector inspect more. It helps the inspector know what to inspect first."
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                {role === "USER" ? (
+                  <button
+                    type="button"
+                    onClick={() => setReportModalOpen(true)}
+                    className="px-6 py-3 text-sm font-bold text-white rounded-lg flex items-center gap-2 cursor-pointer hover:brightness-110 transition-all shadow-md"
+                    style={{ backgroundColor: "#DC2626" }}
+                  >
+                    <ShieldAlert size={16} />
+                    <span>Report Consignment Violation</span>
+                  </button>
+                ) : (
+                  <>
+                    <Link
+                      to="/app/supply-inspection"
+                      className="btn-sky-solid px-6 py-3 text-sm flex items-center gap-2"
+                    >
+                      <Boxes size={16} />
+                      <span>Start Supply Inspection</span>
+                      <ChevronRight size={15} />
+                    </Link>
+                    <Link
+                      to="/app/new-inspection"
+                      className="btn-dark-solid px-5 py-3 text-xs"
+                    >
+                      Single Product Mode
+                    </Link>
+                  </>
+                )}
+              </div>
+            </div>
+
+            {/* Simulated Live Priority Inspection Queue Card */}
+            <div className="md:col-span-7">
+              <div className="rounded-2xl solid-dark-box overflow-hidden" style={{ borderColor: "#1e4d80" }}>
+                <div className="p-4 border-b border-[#1c4573] flex items-center justify-between" style={{ background: "#091e36" }}>
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse" />
+                    <span className="text-xs font-bold text-white tracking-wider uppercase font-mono">
+                      LIVE PRIORITY QUEUE — SUP-2026-000184
+                    </span>
+                  </div>
+                  <span className="text-[11px] font-extrabold px-2.5 py-1 rounded-md bg-red-950 text-red-300 border border-red-700">
+                    CONSIGNMENT PRIORITY: HIGH
+                  </span>
+                </div>
+                <div className="divide-y divide-[#163860] text-xs">
+                  {[
+                    { rank: "#01", prod: "Product 17", risk: 94, finding: "Potential MRP issue (+25) & Missing Unit Sale Price", conf: "96%", level: "HIGH" },
+                    { rank: "#02", prod: "Product 04", risk: 91, finding: "Mandatory manufacturer address concern (+30)", conf: "93%", level: "HIGH" },
+                    { rank: "#03", prod: "Product 31", risk: 87, finding: "Net quantity non-standard unit representation (+20)", conf: "89%", level: "HIGH" },
+                    { rank: "#04", prod: "Product 09", risk: 82, finding: "Consumer care helpline missing (+15)", conf: "91%", level: "HIGH" },
+                  ].map((row) => (
+                    <div key={row.rank} className="p-3.5 flex items-center justify-between gap-3 hover:bg-[#10325b] transition-colors">
+                      <div className="flex items-center gap-3">
+                        <span className="font-mono font-black text-sky-400 w-8">{row.rank}</span>
+                        <div>
+                          <div className="font-bold text-white flex items-center gap-2">
+                            <span>{row.prod}</span>
+                            <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-red-900/60 text-red-300 border border-red-700">
+                              RISK {row.risk}
+                            </span>
+                          </div>
+                          <div className="text-slate-300 text-[11px] mt-0.5">{row.finding}</div>
+                        </div>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <div className="text-[10px] text-slate-400 font-mono">Conf: {row.conf}</div>
+                        <span className="inline-block mt-1 px-3 py-1 text-[11px] font-bold rounded-lg bg-sky-600 hover:bg-sky-500 text-white border border-sky-400 shadow cursor-pointer">
+                          Review
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
       {/* ── AI LABEL SCANNER ─────────────────────────────────────────────── */}
+
       <section id="technology" style={{ background: "white" }} className="py-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-16 items-center">
@@ -532,14 +778,43 @@ export default function Home() {
             Use AI to assist inspection, organize evidence and prioritize review — while keeping the inspector firmly in control.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
-            <Link to="/app/new-inspection" className="btn-primary px-8 py-3.5 text-sm">
-              <span>Start Inspection</span>
-              <ChevronRight size={16} />
-            </Link>
-            <Link to="/app/dashboard" className="btn-dark-glass px-8 py-3.5 text-sm">
-              View Demo Dashboard
-            </Link>
+            {role === "USER" ? (
+              <button
+                type="button"
+                onClick={() => setReportModalOpen(true)}
+                className="px-8 py-4 text-base font-bold text-white rounded-xl flex items-center gap-2 cursor-pointer hover:brightness-110 transition-all shadow-lg"
+                style={{ backgroundColor: "#DC2626" }}
+              >
+                <ShieldAlert size={18} />
+                <span>File Consumer Violation Report</span>
+                <ChevronRight size={18} />
+              </button>
+            ) : (
+              <>
+                <Link to="/app/new-inspection" className="btn-primary px-7 py-3.5 text-sm flex items-center gap-2">
+                  <Search size={15} />
+                  <span>Start Inspection</span>
+                  <ChevronRight size={15} />
+                </Link>
+                <Link
+                  to="/app/supply-inspection"
+                  className="px-7 py-3.5 text-sm font-semibold rounded-xl text-white transition-all duration-200 flex items-center gap-2 border shadow-lg cursor-pointer hover:brightness-110"
+                  style={{
+                    background: "linear-gradient(135deg, #0284C7 0%, #0369A1 100%)",
+                    borderColor: "rgba(56, 189, 248, 0.4)",
+                  }}
+                >
+                  <Boxes size={16} />
+                  <span>Start Supply Inspection</span>
+                  <ChevronRight size={15} />
+                </Link>
+                <Link to="/app/dashboard" className="btn-dark-glass px-7 py-3.5 text-sm">
+                  View Demo Dashboard
+                </Link>
+              </>
+            )}
           </div>
+
         </div>
       </section>
 
@@ -585,3 +860,4 @@ export default function Home() {
     </div>
   );
 }
+

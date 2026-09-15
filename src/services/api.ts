@@ -1,90 +1,63 @@
-import type { Inspection, Notification, Inspector, DashboardStats } from "../types";
-import {
-  mockInspections,
-  mockNotifications,
-  mockInspector,
-  mockDashboardStats,
-  demoInspection,
-} from "../mock/data";
+import { apiClient } from "./api/client";
+import type { UserProfile, AuthResponse, ReportCreateRequest, ReportItem } from "../types/auth";
 
-const delay = (ms: number) => new Promise((res) => setTimeout(res, ms));
+export * from "./api/index";
 
-// Auth Service
 export const authService = {
+  getCurrentUser: async (): Promise<UserProfile> => {
+    return await apiClient.get<UserProfile>("/auth/me");
+  },
+
+  loginWithGoogle: async (credential: string, requestedRole?: "USER" | "INSPECTOR"): Promise<AuthResponse> => {
+    const payload: { credential: string; requested_role?: string } = { credential };
+    if (requestedRole) {
+      payload.requested_role = requestedRole;
+    }
+    const data = await apiClient.post<AuthResponse>("/auth/google", payload);
+    if (data && data.access_token) {
+      localStorage.setItem("parakh_token", data.access_token);
+      localStorage.setItem("parakh_role", data.role);
+    }
+    return data;
+  },
+
+  logout: async (): Promise<void> => {
+    try {
+      await apiClient.post("/auth/logout");
+    } finally {
+      localStorage.removeItem("parakh_token");
+      localStorage.removeItem("parakh_role");
+    }
+  },
+
+  // Legacy fallback for manual form if needed
   login: async (email: string, _password: string) => {
-    await delay(800);
-    if (email) return { success: true, token: "mock-jwt-token", inspector: mockInspector };
-    throw new Error("Invalid credentials");
+    throw new Error("Password authentication is disabled. Please use genuine Google OAuth login.");
   },
-  logout: async () => { await delay(200); return { success: true }; },
-  getProfile: async (): Promise<Inspector> => { await delay(300); return mockInspector; },
-};
 
-// Inspection Service
-export const inspectionService = {
-  getAll: async (): Promise<Inspection[]> => { await delay(500); return mockInspections; },
-  getById: async (id: string): Promise<Inspection> => {
-    await delay(400);
-    const found = mockInspections.find((i) => i.inspection_id === id);
-    return found || demoInspection;
+  updateProfile: async (profileData: Partial<UserProfile>): Promise<UserProfile> => {
+    return await apiClient.put<UserProfile>("/auth/profile", profileData);
   },
-  create: async (data: Partial<Inspection>): Promise<Inspection> => {
-    await delay(600);
-    return { ...demoInspection, ...data, inspection_id: `INS-${Date.now()}` };
-  },
-  getDashboardStats: async (): Promise<DashboardStats> => { await delay(400); return mockDashboardStats; },
-};
 
-// OCR Service
-export const ocrService = {
-  extractDeclarations: async (_imageFile: File | string) => {
-    await delay(2000);
-    return demoInspection.declarations;
+  getInspectors: async (): Promise<UserProfile[]> => {
+    return await apiClient.get<UserProfile[]>("/auth/inspectors");
+  },
+
+  getProfile: async () => {
+    return await authService.getCurrentUser();
   },
 };
 
-// Compliance Service
-export const complianceService = {
-  analyze: async (inspectionId: string) => {
-    await delay(1500);
-    const inspection = mockInspections.find((i) => i.inspection_id === inspectionId) || demoInspection;
-    return { findings: inspection.findings, declarations: inspection.declarations };
-  },
-};
-
-// Evidence Service
-export const evidenceService = {
-  getByInspectionId: async (inspectionId: string) => {
-    await delay(400);
-    const inspection = mockInspections.find((i) => i.inspection_id === inspectionId) || demoInspection;
-    return inspection.findings.filter((f) => f.evidence_region);
-  },
-};
-
-// Risk Service
-export const riskService = {
-  assess: async (inspectionId: string) => {
-    await delay(800);
-    const inspection = mockInspections.find((i) => i.inspection_id === inspectionId) || demoInspection;
-    return inspection.risk;
-  },
-};
-
-// Report Service
 export const reportService = {
-  generate: async (inspectionId: string) => {
-    await delay(1200);
-    return { report_url: `/reports/${inspectionId}.pdf`, generated_at: new Date().toISOString() };
+  createReport: async (data: ReportCreateRequest): Promise<ReportItem> => {
+    return await apiClient.post<ReportItem>("/reports", data);
   },
-  download: async (inspectionId: string) => {
-    await delay(600);
-    return { download_url: `/api/reports/${inspectionId}/download` };
-  },
-};
 
-// Notification Service
-export const notificationService = {
-  getAll: async (): Promise<Notification[]> => { await delay(300); return mockNotifications; },
-  markRead: async (id: string) => { await delay(200); return { success: true, id }; },
-  markAllRead: async () => { await delay(300); return { success: true }; },
+  getMyReports: async (): Promise<ReportItem[]> => {
+    return await apiClient.get<ReportItem[]>("/reports/my");
+  },
+
+  getAllReports: async (): Promise<ReportItem[]> => {
+    return await apiClient.get<ReportItem[]>("/reports/all");
+  },
 };
